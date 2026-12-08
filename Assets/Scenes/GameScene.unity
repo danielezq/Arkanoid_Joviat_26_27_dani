@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 92700148}
   - component: {fileID: 92700147}
+  - component: {fileID: 92700149}
   m_Layer: 0
   m_Name: GAME MANAGER
   m_TagString: GameController
@@ -148,12 +149,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba570f2580b724b9bb793ec7ce333abf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  ball: {fileID: 1096839487}
+  ball: {fileID: 1096839488}
+  player: {fileID: 1650418624}
   brickManager: {fileID: 2100283372}
   scoreText: {fileID: 2100283366}
-  numLifes: 3
   numLifesText: {fileID: 1171590736}
+  levelText: {fileID: 1315597095}
   panelWin: {fileID: 801441521}
+  panelLose: {fileID: 1777786221}
+  pointsPerHit: 10
+  pointsPerPowerUp: 25
+  powerUpPrefabs:
+  - {fileID: 2717508490453431250, guid: 9c2e2e0bfddfbb94f83f731888aa4c31, type: 3}
+  - {fileID: 8450082322674020114, guid: 70b3cca67a26fe94181465f0297d7a8f, type: 3}
+  - {fileID: 964299669192833975, guid: 386cfecb8b83ae6419a1695bad39e220, type: 3}
+  - {fileID: 7953110334019141357, guid: 4fcdece8e81afad48964349c241cf65e, type: 3}
+  powerUpChance: 0.2
+  extraBalls: 2
+  wideFactor: 1.5
+  wideDuration: 10
+  piercingDuration: 8
+  audioSource: {fileID: 92700149}
+  paddleSound: {fileID: 8300000, guid: 10fc5a3aaa0a96c44800147d66035f10, type: 3}
+  wallSound: {fileID: 8300000, guid: c681f5c4c088d5c449803c1b6c87b027, type: 3}
+  brickHitSound: {fileID: 8300000, guid: 97601bccc03874346b5740110dc95d69, type: 3}
+  brickBreakSound: {fileID: 8300000, guid: 43d1e6aa30d1be14d8d78cdba1fe46ab, type: 3}
+  powerUpSound: {fileID: 8300000, guid: db199a8b58285924c8ab752ded607083, type: 3}
+  lifeLostSound: {fileID: 8300000, guid: 824f8beeab84ae048ac9822f7b120586, type: 3}
+  winSound: {fileID: 8300000, guid: 2c0872a3a0d2f614695c5fd6adf4e1ed, type: 3}
+  loseSound: {fileID: 8300000, guid: 976bffd91674b8040b2ee7ac6fdebe08, type: 3}
 --- !u!4 &92700148
 Transform:
   m_ObjectHideFlags: 0
@@ -169,6 +193,103 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &92700149
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 92700146}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.6
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &479569105
 GameObject:
   m_ObjectHideFlags: 0
@@ -365,9 +486,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'You Lose!
-
-'
+  m_text: Game Over
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -725,9 +844,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'You Win!
-
-'
+  m_text: Level complete!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1008,8 +1125,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24ed6d4d74f7c497db1f5caadad79592, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ball
+  gm: {fileID: 92700147}
   lblMessage: {fileID: 1723807223}
-  speed: 500
+  speed: 7
+  maxLaunchAngle: 20
+  maxBounceAngle: 60
+  paddleInfluence: 0.3
+  minVertical: 0.3
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  piercingColor: {r: 1, g: 0.4, b: 0.1, a: 1}
 --- !u!50 &1096839489
 Rigidbody2D:
   serializedVersion: 5
@@ -1033,9 +1157,9 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 0
 --- !u!58 &1096839490
 CircleCollider2D:
@@ -1159,7 +1283,7 @@ GameObject:
   - component: {fileID: 1171590735}
   - component: {fileID: 1171590736}
   m_Layer: 5
-  m_Name: Lifes_lbl
+  m_Name: Lives_lbl
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1181,7 +1305,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.092149, y: -26}
+  m_AnchoredPosition: {x: -0.092149, y: 0}
   m_SizeDelta: {x: 182.44, y: 28.9011}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1171590735
@@ -1389,6 +1513,143 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &1315597092
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1315597093}
+  - component: {fileID: 1315597094}
+  - component: {fileID: 1315597095}
+  m_Layer: 5
+  m_Name: Level_lbl
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1315597093
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1315597092}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.98232, y: 0.98232, z: 0.98232}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1629260316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -0.092149, y: -30}
+  m_SizeDelta: {x: 182.44, y: 28.9011}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &1315597094
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1315597092}
+  m_CullTransparentMesh: 1
+--- !u!114 &1315597095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1315597092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "Lifes: \n"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 20
+  m_fontSizeBase: 20
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: -3.537613}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &1405787664
 GameObject:
   m_ObjectHideFlags: 0
@@ -1446,9 +1707,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Restart
-
-'
+  m_text: Menu
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1555,7 +1814,7 @@ Transform:
   m_GameObject: {fileID: 1441645647}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.9223, y: -0.2229, z: 0}
+  m_LocalPosition: {x: -8.86338, y: 0, z: 0}
   m_LocalScale: {x: 0.72676134, y: 9.925407, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1679,7 +1938,7 @@ GameObject:
   - component: {fileID: 1607983733}
   - component: {fileID: 1607983732}
   m_Layer: 5
-  m_Name: Button Next Leve
+  m_Name: Button Menu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1751,11 +2010,11 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 92700147}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: NextLevel
-        m_Mode: 1
+        m_MethodName: GoToMenu
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -1812,7 +2071,7 @@ GameObject:
   - component: {fileID: 1624955700}
   - component: {fileID: 1624955699}
   m_Layer: 5
-  m_Name: Button Next Leve
+  m_Name: Button Next Level
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1885,10 +2144,10 @@ MonoBehaviour:
       - m_Target: {fileID: 92700147}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
         m_MethodName: NextLevel
-        m_Mode: 1
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -1964,6 +2223,7 @@ RectTransform:
   m_Children:
   - {fileID: 2100283365}
   - {fileID: 1171590734}
+  - {fileID: 1315597093}
   m_Father: {fileID: 1300076461}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -2069,7 +2329,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
@@ -2250,7 +2510,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Press Space to Start
+  m_text: Press Space to launch
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2357,7 +2617,7 @@ Transform:
   m_GameObject: {fileID: 1772705450}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.74, y: 0.05, z: 0}
+  m_LocalPosition: {x: 8.86338, y: 0, z: 0}
   m_LocalScale: {x: 0.72676134, y: 9.925407, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2831,7 +3091,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.092147, y: 14.451}
+  m_AnchoredPosition: {x: 0.092147, y: 30}
   m_SizeDelta: {x: 182.44, y: 28.9011}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2100283366
@@ -2960,7 +3220,7 @@ Transform:
   m_GameObject: {fileID: 2100283370}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.64, z: 0}
+  m_LocalPosition: {x: 0, y: 4.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2979,9 +3239,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BrickManager
   brickPrefab: {fileID: 5830031772738153687, guid: b350fbcc5232c4e54a6aac17f68e90b8, type: 3}
-  columns: 2
-  rows: 1
-  spacing: 0.2
+  columns: 9
+  baseRows: 3
+  maxRows: 8
+  spacing: 0.1
+  resistantChancePerLevel: 0.15
+  maxResistantChance: 0.7
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

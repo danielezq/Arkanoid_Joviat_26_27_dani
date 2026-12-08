@@ -1,4 +1,4 @@
-using System;
+using System.Collections;
 using UnityEngine;
 
 public class Player : MonoBehaviour
@@ -9,34 +9,68 @@ public class Player : MonoBehaviour
 
     public GameObject border_right;
     public GameObject border_left;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        Debug.Log("Start");
-    }
 
-    // Update is called once per frame
-    void Update()
+    private Rigidbody2D rb;
+    private SpriteRenderer sr;
+    private Vector3 originalScale;
+    private float velocityX;
+    private Coroutine enlargeRoutine;
+
+    void Awake()
     {
-        
+        rb = GetComponent<Rigidbody2D>();
+        sr = GetComponent<SpriteRenderer>();
+        originalScale = transform.localScale;
     }
 
     private void FixedUpdate()
     {
-        if (Input.GetKey(keyRight) &&
-            transform.position.x < border_right.transform.position.x)
-        {
-            //Right:
-            transform.position += Vector3.right * Time.fixedDeltaTime*speed;
-        }
-        
-        if (Input.GetKey(keyLeft)  &&
-            transform.position.x > border_left.transform.position.x)
-        {
-            //Left:
-            transform.position -= Vector3.right * Time.fixedDeltaTime*speed;
-        }
-        
+        float direction = 0f;
+        if (Input.GetKey(keyRight)) direction += 1f;
+        if (Input.GetKey(keyLeft)) direction -= 1f;
+
+        float oldX = rb.position.x;
+        float newX = oldX + direction * speed * Time.fixedDeltaTime;
+
+        // Que la pala no entri dins de les parets
+        float halfWidth = GetHalfWidth();
+        float minX = border_left.GetComponent<Collider2D>().bounds.max.x + halfWidth;
+        float maxX = border_right.GetComponent<Collider2D>().bounds.min.x - halfWidth;
+        newX = Mathf.Clamp(newX, minX, maxX);
+
+        rb.MovePosition(new Vector2(newX, rb.position.y));
+        velocityX = (newX - oldX) / Time.fixedDeltaTime;
+    }
+
+    public float GetVelocityX()
+    {
+        return velocityX;
+    }
+
+    public float GetHalfWidth()
+    {
+        return sr.bounds.extents.x;
+    }
+
+    // Power-up pala ampliada. Si ja estava activa es reinicia la durada.
+    public void Enlarge(float factor, float duration)
+    {
+        if (enlargeRoutine != null) StopCoroutine(enlargeRoutine);
+        enlargeRoutine = StartCoroutine(EnlargeRoutine(factor, duration));
+    }
+
+    private IEnumerator EnlargeRoutine(float factor, float duration)
+    {
+        transform.localScale = new Vector3(originalScale.x * factor, originalScale.y, originalScale.z);
+        yield return new WaitForSeconds(duration);
+        transform.localScale = originalScale;
+        enlargeRoutine = null;
+    }
+
+    public void ResetSize()
+    {
+        if (enlargeRoutine != null) StopCoroutine(enlargeRoutine);
+        enlargeRoutine = null;
+        transform.localScale = originalScale;
     }
 }
